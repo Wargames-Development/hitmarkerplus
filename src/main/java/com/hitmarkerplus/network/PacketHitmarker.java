@@ -1,43 +1,56 @@
 package com.hitmarkerplus.network;
 
-import com.hitmarkerplus.client.ClientHitmarker;
+import com.hitmarkerplus.HitmarkerPlus;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.client.Minecraft;
 
 public class PacketHitmarker implements IMessage {
 
+    private boolean showHitmarker;
+    private boolean headshot;
+    private int killDistanceBlocks;
+
     public PacketHitmarker() {}
+
+    public PacketHitmarker(boolean headshot) {
+        this.showHitmarker = true;
+        this.headshot = headshot;
+        this.killDistanceBlocks = -1;
+    }
+
+    public static PacketHitmarker killDistance(int distanceBlocks) {
+        PacketHitmarker packet = new PacketHitmarker();
+        packet.showHitmarker = false;
+        packet.headshot = false;
+        packet.killDistanceBlocks = distanceBlocks;
+        return packet;
+    }
 
     @Override
     public void fromBytes(ByteBuf buf) {
-        // no payload
+        showHitmarker = buf.readBoolean();
+        headshot = buf.readBoolean();
+        killDistanceBlocks = buf.readInt();
     }
 
     @Override
     public void toBytes(ByteBuf buf) {
-        // no payload
+        buf.writeBoolean(showHitmarker);
+        buf.writeBoolean(headshot);
+        buf.writeInt(killDistanceBlocks);
     }
 
-    @SideOnly(Side.CLIENT)
     public static class Handler implements IMessageHandler<PacketHitmarker, IMessage> {
 
         @Override
         public IMessage onMessage(PacketHitmarker message, MessageContext ctx) {
-            // Debug print: should appear in client console when hit is detected
-            System.out.println("[HitmarkerPlus] Packet received on client");
-
-            // Schedule on main client thread (1.7.10)
-            Minecraft.getMinecraft().func_152344_a(new Runnable() {
-                @Override
-                public void run() {
-                    ClientHitmarker.trigger();
-                }
-            });
+            HitmarkerPlus.proxy.handleHitmarkerPacket(
+                    message.showHitmarker,
+                    message.headshot,
+                    message.killDistanceBlocks
+            );
             return null;
         }
     }

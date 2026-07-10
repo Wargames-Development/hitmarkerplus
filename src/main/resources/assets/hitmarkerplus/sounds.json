@@ -1,8 +1,14 @@
 {
   "hitmarker": {
-    "category": "player",
+    "category": "master",
     "sounds": [
       { "name": "hitmarkerplus:hitmarker", "stream": false }
+    ]
+  },
+  "headshot": {
+    "category": "master",
+    "sounds": [
+      { "name": "hitmarkerplus:headshot", "stream": false }
     ]
   }
 }

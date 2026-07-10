@@ -47,7 +47,7 @@ repositories {
 dependencies {
     compile fileTree(dir: 'lib', include: ['*.jar'])
 
-    compile files('libs/FMUR-1.58.0_X9-WDG.jar')
+    compile files('libs/FMUR-WDG-Edition-1.60.5_X11-dev.jar')
 
     implementation 'codechicken:CodeChickenCore:1.7.10-1.0.4.29:dev'
     compileOnly 'codechicken:CodeChickenCore:1.7.10-1.0.4.29:src'
