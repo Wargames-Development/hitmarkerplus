@@ -7,6 +7,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.texture.SimpleTexture;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import org.lwjgl.opengl.GL11;
@@ -18,6 +20,13 @@ public class HitmarkerOverlay extends Gui {
 
     private static final ResourceLocation TEX =
             new ResourceLocation("hitmarkerplus", "textures/gui/hitmarker.png");
+
+    public static void preloadTexture() {
+        TextureManager textures = MC.getTextureManager();
+        if (textures.getTexture(TEX) == null) {
+            textures.loadTexture(TEX, new SimpleTexture(TEX));
+        }
+    }
 
     private static final long DURATION_MS = 400L;
     private static final long KILL_DISTANCE_DURATION_MS = 2500L;

@@ -13,6 +13,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void registerClientStuff() {
+        HitmarkerOverlay.preloadTexture();
         // Register overlay renderer on client only
         MinecraftForge.EVENT_BUS.register(new HitmarkerOverlay());
         MinecraftForge.EVENT_BUS.register(new BlankChatFilter());
